@@ -1,0 +1,48 @@
+# Base: LLVM. This is the closest thing to an "industry standard" baseline
+# for C++ and is actively used by LLVM/Clang itself.
+BasedOnStyle: LLVM
+
+# --- Layout ---
+Language: Cpp
+Standard: c++23
+IndentWidth: 4
+ColumnLimit: 100
+
+# Pointers and references bind to the type: `int* p`, `const std::string& s`.
+# This is the dominant modern C++ convention (east-const, east-pointer).
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# Braces: keep the LLVM attach style. If you prefer Allman, change this to
+# BreakBeforeBraces: Allman, but attach is the more common modern default.
+BreakBeforeBraces: Attach
+
+# Short constructs: allow trivial one-liners, but never pack multiple
+# statements onto a single line.
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+
+# --- Includes ---
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+# Keep project headers visibly separate from system/third-party headers.
+IncludeCategories:
+  - Regex: '^"(src|include)/'
+    Priority: 1
+  - Regex: '^<.*\.h>'
+    Priority: 2
+  - Regex: '^<.*>'
+    Priority: 3
+
+# --- Modern C++ ergonomics ---
+# These options are increasingly standard in C++20/23 codebases.
+BreakBeforeConceptDeclarations: true
+AlwaysBreakTemplateDeclarations: true
+Cpp11BracedListStyle: true
+IndentCaseLabels: true
+AlignAfterOpenBracket: Align
+BinPackArguments: false
+BinPackParameters: false
