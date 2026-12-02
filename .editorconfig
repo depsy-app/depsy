@@ -1,0 +1,80 @@
+# .editorconfig
+# EditorConfig is awesome: https://EditorConfig.org
+
+# Mark this as the top-most EditorConfig file so editors do not
+# search parent directories for additional settings.
+root = true
+
+# ──────────────────────────────────────────────────────────────────────
+# Global defaults — apply to every file unless overridden below
+# ──────────────────────────────────────────────────────────────────────
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Use spaces by default, with a 4-column visual width.
+# This aligns with the 4-space C++ style in .clang-format.
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# ──────────────────────────────────────────────────────────────────────
+# C and C++ — 4 spaces, matching .clang-format
+# ──────────────────────────────────────────────────────────────────────
+[*.{c,cc,cpp,cxx,h,hh,hpp,hxx,inl,ipp}]
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# ──────────────────────────────────────────────────────────────────────
+# Makefiles — hard tabs are semantically required by make
+# ──────────────────────────────────────────────────────────────────────
+[Makefile]
+indent_style = tab
+
+# ──────────────────────────────────────────────────────────────────────
+# YAML, JSON, and CI configuration — 2 spaces is the ecosystem convention
+# ──────────────────────────────────────────────────────────────────────
+[*.{yml,yaml,json,jsonc}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ──────────────────────────────────────────────────────────────────────
+# CMake — 2 spaces is the prevailing style; CMakeLists.txt and *.cmake
+# ──────────────────────────────────────────────────────────────────────
+[{CMakeLists.txt,*.cmake}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ──────────────────────────────────────────────────────────────────────
+# Markdown — do NOT trim trailing whitespace, because two trailing spaces
+# are a hard line break in Markdown. Do not force a final newline either.
+# ──────────────────────────────────────────────────────────────────────
+[*.{md,markdown}]
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+# ──────────────────────────────────────────────────────────────────────
+# Shell scripts and autoconf — 2 spaces
+# ──────────────────────────────────────────────────────────────────────
+[*.{sh,bash,ac,am}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ──────────────────────────────────────────────────────────────────────
+# Python (if used for tooling/scripts) — 4 spaces, per PEP 8
+# ──────────────────────────────────────────────────────────────────────
+[*.py]
+indent_style = space
+indent_size = 4
+
+# ──────────────────────────────────────────────────────────────────────
+# Git internals — tabs, because Git expects them
+# ──────────────────────────────────────────────────────────────────────
+[*.{gitconfig,gitattributes,gitmodules}]
+indent_style = tab
