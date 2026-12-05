@@ -1,0 +1,6 @@
+[
+{
+  "directory": "/home/fbaz/projects/depsy",
+  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-std=c++23", "-isystem", "/home/fbaz/.xmake/packages/c/cpp-httplib/v0.63.0/002afdb5463d4ed0bd816bcf354db164/include", "-isystem", "/home/fbaz/.xmake/packages/n/nlohmann_json/v3.12.0/b36e201b1206419d94ef523b409412cf/include", "-DNDEBUG", "-o", "build/.objs/depsy/linux/x86_64/release/src/main.cpp.o", "src/main.cpp"],
+  "file": "src/main.cpp"
+}]
