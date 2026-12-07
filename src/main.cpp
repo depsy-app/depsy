@@ -1,4 +1,6 @@
 #include <httplib.h>
+#include <ctime>
+#include <iomanip>
 #include <nlohmann/json.hpp>
 #include <zlib.h>
 
@@ -8,6 +10,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <unordered_set>
 
 using json = nlohmann::json;
 
@@ -19,7 +22,6 @@ static std::string read_file(const std::string& path) {
     ss << f.rdbuf();
     return ss.str();
 }
-} // namespace
 
 // windowBits 15 + 16 => gzip wrapper
 static std::string gzip(const std::string& in) {
@@ -45,6 +47,9 @@ static std::string gzip(const std::string& in) {
     if (rc != Z_STREAM_END) throw std::runtime_error("deflate failed");
     return out;
 }
+} // namespace
+
+
 
 int main(int argc, char** argv) {
     const std::string index_path = argc > 1 ? argv[1] : "public/index.html";
@@ -52,30 +57,49 @@ int main(int argc, char** argv) {
 
     // compress once at startup, serve from memory
     const std::string index_gz = gzip(read_file(index_path));
-
     httplib::Server svr;
+    svr.set_keep_alive_timeout(0);
+    svr.set_keep_alive_max_count(0);
+    enum class Method : size_t { Get, Post, Count };
+    using Handler = std::function<void(const httplib::Request&, httplib::Response&)>;
 
-    svr.Get("/", [&](const httplib::Request&, httplib::Response& res) {
+    struct RouteHandlers {
+        std::array<Handler, static_cast<size_t>(Method::Count)> methods;
+        Handler& operator[](Method m) {
+            return methods[static_cast<size_t>(m)];
+        }
+    };
+
+    std::unordered_map<std::string, RouteHandlers> handlers;
+
+   // Inicialización:
+    handlers["/"] = {{{
+    [&](const httplib::Request&, httplib::Response& res) {
         res.set_header("Content-Encoding", "gzip");
         res.set_header("Vary", "Accept-Encoding");
         res.set_content(index_gz, "text/html; charset=utf-8");
-    });
+        std::cout << "/ CONTENT LENGHT: " << res.content_length_ << "\n";
+    },
+    [](const httplib::Request& req, httplib::Response& res) {
+                // allow_exceptions=false -> returns "discarded" value on bad JSON
+                 json j = json::parse(req.body, nullptr, false);
+                 if (j.is_discarded()) {
+                     res.status = 400;
+                     res.set_content(R"({"error":"invalid json"})", "application/json");
+                     return;
+                 }
+                 std::cout << j.dump() << "\n";
+                 res.status = 204;
+    }
+    }}};
 
-    svr.Post("/", [](const httplib::Request& req, httplib::Response& res) {
-        // allow_exceptions=false -> returns "discarded" value on bad JSON
-        json j = json::parse(req.body, nullptr, false);
-        if (j.is_discarded()) {
-            res.status = 400;
-            res.set_content(R"({"error":"invalid json"})", "application/json");
-            return;
-        }
-        std::cout << j.dump() << "\n";
-        res.status = 204;
-    });
+    // Acceso limpio y con tipado fuerte:
+    svr.Get("/", handlers["/"][Method::Get]);
+    svr.Post("/", handlers["/"][Method::Post]);
 
     std::cerr << "listening on http://0.0.0.0:" << port << "\n";
     if (!svr.listen("0.0.0.0", port)) {
         std::cerr << "listen failed\n";
         return 1;
-    }
+}
 }
