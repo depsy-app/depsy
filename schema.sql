@@ -1,6 +1,6 @@
 PRAGMA journal_mode=WAL;
 PRAGMA foreign_keys=ON;
-CREATE TABLE tenants(id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE CHECK(slug NOT GLOB '*[^a-z0-9-]*'),
+CREATE TABLE tenants(id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE CHECK(slug NOT GLOB '*[^a-z0-9-]*' AND slug<>'assets'),
  name TEXT NOT NULL, short_name TEXT NOT NULL, html_lang TEXT NOT NULL DEFAULT 'es',
  currency_symbol TEXT NOT NULL DEFAULT '$', whatsapp_number TEXT NOT NULL);
 CREATE TABLE categories(id INTEGER PRIMARY KEY, tenant_id INTEGER NOT NULL REFERENCES tenants, label TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0);

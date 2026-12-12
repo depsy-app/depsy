@@ -5,6 +5,9 @@ User=catalogo
 ExecStart=/usr/bin/guile --no-auto-compile -s /var/app/images.scm
 Environment=LANG=C.UTF-8
 Nice=19
+IOSchedulingClass=idle
+MemoryMax=512M
+OOMPolicy=continue
 Restart=always
 [Install]
 WantedBy=multi-user.target
