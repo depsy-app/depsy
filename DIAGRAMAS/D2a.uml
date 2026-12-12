@@ -1,0 +1,46 @@
+@startuml
+title Flujo de Uso: Desde que el dueño carga productos hasta que el cliente compra
+skinparam shadowing false
+
+actor "Dueño del Negocio" as Owner
+participant "Servidor Web" as Web
+participant "Panel Admin" as Admin
+database "Base de Datos" as DB
+participant "Procesador\nde Imágenes" as P1
+participant "Generador\nde Páginas" as P2
+actor "Cliente" as Client
+
+== 1. El dueño actualiza su tienda ==
+Owner -> Web : Sube fotos y carga productos/precios
+Web -> Admin : Procesa la carga
+activate Admin
+Admin -> P1 : Guarda las fotos originales
+Admin -> DB : Guarda los precios y descripciones
+Admin --> Web : Confirmación inmediata
+deactivate Admin
+Web --> Owner : "¡Listo! Tu catálogo se está actualizando"
+
+== 2. El sistema optimiza todo automáticamente ==
+activate P1
+P1 -> P1 : Reduce peso y crea dos tamaños\n(miniatura para el menú + foto completa)
+P1 --> P2 : Avisa que las imágenes están listas
+deactivate P1
+
+activate P2
+P2 -> DB : Consulta productos y precios actuales
+DB --> P2 : Datos del negocio
+P2 -> P2 : Arma la página web completa\ny la deja pre-empaquetada
+deactivate P2
+
+== 3. El cliente navega y hace su pedido ==
+Client -> Web : Abre el enlace del negocio
+Web --> Client : Carga la página al instante\n(con miniaturas livianas que no gastan datos)
+
+Client -> Client : Elige productos y los suma al carrito\n(se guarda en su propio celular)
+Client -> Web : (Opcional) Toca un producto para verlo en grande
+Web --> Client : Descarga solo esa foto en alta calidad
+
+Client -> Client : Toca "Pedir por WhatsApp"
+Client -> Client : Se abre WhatsApp con todo el pedido escrito\ny se vacía su carrito local
+
+@enduml

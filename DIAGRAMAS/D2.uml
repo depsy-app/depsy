@@ -1,0 +1,53 @@
+@startuml
+title Secuencia: Carga de Catálogo y Compra por WhatsApp
+skinparam shadowing false
+
+actor "Dueño" as Owner
+participant "lighttpd" as Web
+participant "C++ Admin" as Cpp
+database "SQLite3 (WAL)" as DB
+participant "Filesystem\n(/raw & /dist)" as FS
+participant "Guile P1\n(libvips)" as P1
+participant "Guile P2\n(SXML + Brotli)" as P2
+actor "Cliente" as Client
+
+== 1. Carga de Productos (Dueño) ==
+Owner -> Web : POST /{negocio}/admin (20 fotos + datos)
+Web -> Cpp : Proxy stream
+activate Cpp
+Cpp -> FS : Escribe chunks en /raw/{negocio}/*.tmp\ny ejecuta rename() atómico
+Cpp -> DB : BEGIN; INSERT productos; COMMIT;
+Cpp --> Web : 200 OK ("Actualizando catálogo...")
+deactivate Cpp
+Web --> Owner : Respuesta inmediata
+
+== 2. Procesamiento Asíncrono (Background - nice 19) ==
+FS -> P1 : Evento inotify (IN_CLOSE_WRITE en /raw)
+activate P1
+P1 -> P1 : Decodifica y redimensiona\n(thumb 400px + full 1600px)
+P1 -> FS : rename() atómico en /dist/{negocio}/img/*.avif
+deactivate P1
+
+DB -> P2 : Evento inotify (.db-wal modificado)
+FS -> P2 : Evento inotify (.avif creados)
+activate P2
+P2 -> P2 : Debounce (espera 300ms para agrupar cambios)
+P2 -> DB : SELECT catálogo de {negocio} (READONLY)
+DB --> P2 : Filas de categorías y productos
+P2 -> P2 : Genera HTML con SXML + comprime con libbrotli (lvl 11)
+P2 -> FS : rename() atómico -> /dist/{negocio}/index.html.br
+deactivate P2
+
+== 3. Navegación y Pedido (Cliente) ==
+Client -> Web : GET /{negocio}/ (Accept-Encoding: br)
+Web -> FS : sendfile(/dist/{negocio}/index.html.br)
+Web --> Client : HTML comprimido + thumbnails lazy-load
+
+Client -> Client : Agrega ítems al carrito (localStorage)
+Client -> Web : (Opcional) Clic en producto -> GET /img/full/*.avif
+Web --> Client : Imagen AVIF completa (cacheada 1 año)
+
+Client -> Client : Clic en "Pedir por WhatsApp"\nArma URL wa.me/549...?text=...
+Client -> Client : Limpia carrito y abre app de WhatsApp
+
+@enduml

@@ -1,0 +1,118 @@
+@startuml
+title Modelo de Datos SQLite3 (Catálogos B2B + WhatsApp)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide circle
+hide methods
+
+entity "tenants (Comercios)" as tenants {
+  * **id** : INTEGER <<PK>>
+  --
+  * slug : TEXT <<UNIQUE>>
+  * custom_domain : TEXT <<UNIQUE, NULL>>
+  * name : TEXT
+  * short_name : TEXT
+  * html_lang : TEXT <<DEFAULT 'es'>>
+  * currency_symbol : TEXT <<DEFAULT '$'>>
+  * logo_hash : TEXT <<NULL>>
+  --
+  * whatsapp_number : TEXT
+  * whatsapp_display : TEXT
+  * email : TEXT <<NULL>>
+  * business_hours : TEXT <<NULL>>
+  --
+  * sales_banner_active : INTEGER <<DEFAULT 0>>
+  * sales_banner_title : TEXT <<NULL>>
+  * sales_banner_desc : TEXT <<NULL>>
+  * sales_banner_cta_label : TEXT <<NULL>>
+  * sales_banner_cta_url : TEXT <<NULL>>
+  --
+  * created_at : TEXT
+  * updated_at : TEXT
+}
+
+entity "admin_users (Dueños)" as users {
+  * **id** : INTEGER <<PK>>
+  --
+  * tenant_id : INTEGER <<FK>>
+  * email : TEXT <<UNIQUE>>
+  * password_hash : TEXT
+  * active : INTEGER <<DEFAULT 1>>
+  * created_at : TEXT
+}
+
+entity "admin_sessions" as sessions {
+  * **token_hash** : TEXT <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * expires_at : TEXT
+  * created_at : TEXT
+}
+
+entity "categories (Categorías)" as categories {
+  * **id** : INTEGER <<PK>>
+  --
+  * tenant_id : INTEGER <<FK>>
+  * slug : TEXT
+  * label : TEXT
+  * sort_order : INTEGER <<DEFAULT 0>>
+}
+
+entity "tags (Etiquetas)" as tags {
+  * **id** : INTEGER <<PK>>
+  --
+  * tenant_id : INTEGER <<FK>>
+  * slug : TEXT
+  * name : TEXT
+}
+
+entity "products (Productos)" as products {
+  * **id** : INTEGER <<PK>>
+  --
+  * tenant_id : INTEGER <<FK>>
+  * category_id : INTEGER <<FK, NULL>>
+  * name : TEXT
+  * description : TEXT <<NULL>>
+  --
+  * price_cents : INTEGER
+  * original_price_cents : INTEGER <<NULL>>
+  * on_sale : INTEGER <<DEFAULT 0>>
+  --
+  * badge_label : TEXT <<NULL>>
+  * badge_variant : TEXT <<NULL>>
+  --
+  * image_hash : TEXT <<NULL>>
+  * image_alt : TEXT <<NULL>>
+  * image_ready : INTEGER <<DEFAULT 0>>
+  --
+  * available : INTEGER <<DEFAULT 1>>
+  * sort_order : INTEGER <<DEFAULT 0>>
+  * updated_at : TEXT
+}
+
+entity "product_tags" as product_tags {
+  * **product_id** : INTEGER <<PK, FK>>
+  * **tag_id** : INTEGER <<PK, FK>>
+}
+
+entity "build_queue (Cola para Guile P2)" as build_queue {
+  * **tenant_id** : INTEGER <<PK, FK>>
+  --
+  * reason : TEXT
+  * dirty_since : TEXT
+}
+
+' Relaciones
+tenants ||--o{ users : "tiene"
+users ||--o{ sessions : "inicia"
+tenants ||--o{ categories : "organiza"
+tenants ||--o{ tags : "define"
+tenants ||--o{ products : "vende"
+categories |o--o{ products : "agrupa"
+
+products ||--o{ product_tags
+tags ||--o{ product_tags
+
+tenants ||--o| build_queue : "marca pendiente\nde regenerar"
+
+@enduml
