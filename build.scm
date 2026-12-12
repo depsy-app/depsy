@@ -1,7 +1,7 @@
 #!/usr/bin/guile -s
 !#
 (use-modules (sqlite3) (sxml simple) (ice-9 textual-ports) (srfi srfi-13))
-(define root "/var/app")
+(define root (or (getenv "APP_ROOT") "/var/app"))
 (define template (call-with-input-file (string-append root "/template.html") get-string-all #:encoding "UTF-8"))
 (define css (substring template (+ 1 (string-index template #\> (string-contains template "<style"))) (string-contains template "</style>")))
 (define js (call-with-input-file (string-append root "/cart.js") get-string-all #:encoding "UTF-8"))

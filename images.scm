@@ -2,7 +2,7 @@
 !#
 ;; raw/{slug}/{product_id}.ext -> dist/{slug}/img/{hash}-{t,f}.avif
 (use-modules (sqlite3) (ice-9 ftw) (ice-9 popen) (ice-9 rdelim) (ice-9 regex))
-(define root "/var/app")
+(define root (or (getenv "APP_ROOT") "/var/app"))
 (define (ls d) (or (scandir d (lambda (f) (not (string-prefix? "." f)))) '()))
 (define (sha f)
   (let* ((p (open-pipe* OPEN_READ "sha256sum" f)) (l (read-line p)))
