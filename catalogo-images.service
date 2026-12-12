@@ -2,8 +2,9 @@
 Description=Catalogo images
 [Service]
 User=catalogo
-ExecStart=/usr/bin/guile --no-auto-compile -s /var/app/images.scm
+ExecStart=/usr/bin/guile3.0 --no-auto-compile -s /var/app/images.scm
 Environment=LANG=C.UTF-8
+Environment=GUILE_LOAD_PATH=/var/app/vendor/guile
 Nice=19
 IOSchedulingClass=idle
 MemoryMax=512M

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="{{HTML_LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}} — {{STORE_NAME}}</title>
+  <style>
+    /* ==========================================================================
+       WCAG 2.1 AA Design Tokens & Reset
+       - Primary Blue (#0A4A8F) + White (#FFFFFF): 8.6:1 contrast ratio
+       - Dark Slate (#0F172A) + White (#FFFFFF): 17.8:1 contrast ratio
+       - Muted Slate (#475569) + White (#FFFFFF): 7.5:1 contrast ratio
+       - Accent Amber (#F59E0B) reserved for high-visibility focus rings
+       ========================================================================== */
+    :root {
+      --color-blue-900: #062F5E;
+      --color-blue-800: #0A4A8F;
+      --color-blue-700: #0F5EB3;
+      --color-blue-100: #DBEAFE;
+      --color-blue-50: #EFF6FF;
+
+      --color-slate-900: #0F172A;
+      --color-slate-700: #334155;
+      --color-slate-600: #475569;
+      --color-slate-300: #CBD5E1;
+      --color-slate-200: #E2E8F0;
+      --color-slate-100: #F1F5F9;
+      --color-slate-50: #F8FAFC;
+      --color-white: #FFFFFF;
+
+      --color-sale-bg: #FEF3C7;
+      --color-sale-border: #D97706;
+      --color-sale-text: #78350F;
+      --color-badge-sale: #B91C1C;
+      --color-badge-new: #065F46;
+      --color-focus: #F59E0B;
+
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-slate-900);
+      background-color: var(--color-slate-100);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--color-blue-900);
+      color: var(--color-white);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--color-focus);
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-white);
+      border-bottom: 1px solid var(--color-slate-300);
+    }
+
+    .store-name-bar {
+      background-color: var(--color-blue-800);
+      color: var(--color-white);
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0.875rem 1.25rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--color-slate-900);
+      font-weight: 800;
+      font-size: 1.125rem;
+      min-height: 44px;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      max-width: 560px;
+      width: 100%;
+      justify-self: center;
+      gap: 0.375rem;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 2px solid var(--color-slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--color-slate-900);
+      background-color: var(--color-white);
+    }
+
+    .search-submit-btn {
+      min-height: 44px;
+      padding: 0 1rem;
+      background-color: var(--color-blue-800);
+      color: var(--color-white);
+      border: 2px solid var(--color-blue-800);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      background-color: var(--color-slate-900);
+      color: var(--color-white);
+      border: 2px solid var(--color-slate-900);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 0.375rem;
+      background-color: var(--color-white);
+      color: var(--color-slate-900);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    /* Navigation */
+    .primary-nav {
+      background-color: var(--color-slate-100);
+      border-top: 1px solid var(--color-slate-200);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0.375rem 1.25rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-slate-700);
+    }
+
+    .nav-link[aria-current="page"] {
+      background-color: var(--color-blue-800);
+      color: var(--color-white);
+    }
+
+    /* Main Shell */
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 200px);
+    }
+
+    .aside-left {
+      background-color: var(--color-blue-800);
+      color: var(--color-white);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .aside-section {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 1.5rem;
+    }
+
+    .aside-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .aside-heading {
+      margin: 0 0 0.875rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.375rem 0.75rem;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .tag-chip[aria-current="true"] {
+      background-color: var(--color-white);
+      color: var(--color-blue-900);
+      border-color: var(--color-white);
+    }
+
+    .filter-group {
+      margin-bottom: 1.125rem;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+
+    .filter-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.625rem;
+      border: 2px solid var(--color-white);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-white);
+      color: var(--color-slate-900);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    .filter-fieldset {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 0.625rem 0.75rem;
+      margin: 0 0 1.125rem;
+    }
+
+    .filter-fieldset legend {
+      padding: 0 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 36px;
+      font-size: 0.875rem;
+    }
+
+    .apply-filters-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      background-color: var(--color-white);
+      color: var(--color-blue-900);
+      border: 2px solid var(--color-white);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .contact-address {
+      font-style: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+    }
+
+    .contact-link {
+      color: var(--color-white);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 1.5rem;
+      background-color: var(--color-slate-50);
+    }
+
+    .sales-banner {
+      background-color: var(--color-sale-bg);
+      border: 2px solid var(--color-sale-border);
+      color: var(--color-sale-text);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sales-banner-text h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.0625rem;
+      font-weight: 800;
+    }
+
+    .sales-banner-text p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .banner-cta-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      background-color: var(--color-sale-text);
+      color: var(--color-white);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .catalog-heading {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .results-status {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--color-slate-600);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-slate-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top {
+      position: relative;
+      background-color: var(--color-slate-100);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 0.625rem;
+      left: 0.625rem;
+      z-index: 2;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--color-blue-800);
+      color: var(--color-white);
+    }
+
+    .card-tag[data-variant="sale"] { background-color: var(--color-badge-sale); }
+    .card-tag[data-variant="new"] { background-color: var(--color-badge-new); }
+
+    .card-figure {
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .card-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem 1rem 0.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .card-category {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-slate-600);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .card-price-row {
+      margin: 0.25rem 0 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .card-price-current {
+      font-size: 1.1875rem;
+      font-weight: 800;
+    }
+
+    .card-price-original {
+      font-size: 0.9375rem;
+      color: var(--color-slate-600);
+      text-decoration: line-through;
+    }
+
+    .card-footer {
+      padding: 0 1rem 1rem;
+    }
+
+    .btn-buy {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      background-color: var(--color-slate-700);
+      color: var(--color-white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      background-color: var(--color-slate-900);
+      color: var(--color-white);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 900px) {
+      .header-main { grid-template-columns: 1fr auto; }
+      .search-form { grid-column: 1 / -1; order: 3; max-width: none; }
+      .page-shell { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <!-- SSR SLOT: {STORE-NAME} -->
+    <div class="store-name-bar">
+      {{STORE_NAME}}
+    </div>
+
+    <!-- SSR SLOT: {STORE LOGO} | {SEARCH} | {CART} -->
+    <div class="header-main">
+      <a href="{{STORE_HOME_URL}}" class="brand-logo" aria-label="{{STORE_NAME}} home">
+        <!-- {{#IF STORE_LOGO_URL}} -->
+        <img src="{{STORE_LOGO_URL}}" alt="{{STORE_NAME}} logo" width="32" height="32">
+        <!-- {{/IF STORE_LOGO_URL}} -->
+        <span>{{STORE_SHORT_NAME}}</span>
+      </a>
+
+      <form role="search" class="search-form" action="{{SEARCH_ACTION_URL}}" method="get">
+        <label for="search-input" class="sr-only">Search products</label>
+        <input
+          type="search"
+          id="search-input"
+          name="q"
+          value="{{SEARCH_QUERY}}"
+          class="search-input"
+          placeholder="{{SEARCH_PLACEHOLDER}}"
+        >
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+
+      <a
+        href="{{CART_URL}}"
+        class="cart-link-btn"
+        aria-label="Shopping cart, {{CART_COUNT}} items"
+      >
+        <span>Cart</span>
+        <span class="cart-badge" aria-hidden="true">{{CART_COUNT}}</span>
+      </a>
+    </div>
+
+    <!-- SSR SLOT: {NAV-LINKS} -->
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <ul class="nav-list">
+          <!-- {{#EACH NAV_LINKS}} -->
+          <li>
+            <a
+              href="{{NAV_URL}}"
+              class="nav-link"
+              aria-current="{{NAV_ARIA_CURRENT}}"
+            >{{NAV_LABEL}}</a>
+          </li>
+          <!-- {{/EACH NAV_LINKS}} -->
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-shell">
+    <!-- SSR SLOT: {ASIDE-LEFT} -->
+    <aside id="aside-left" class="aside-left" aria-label="Product tags, filters, and business contact">
+      <!-- SSR SLOT: {TAG-AREA} -->
+      <section class="aside-section" aria-labelledby="tags-heading">
+        <h2 id="tags-heading" class="aside-heading">Tags</h2>
+        <div class="tag-list" role="group" aria-label="Filter by product tag">
+          <!-- {{#EACH TAGS}} -->
+          <a
+            href="{{TAG_URL}}"
+            class="tag-chip"
+            aria-current="{{TAG_IS_ACTIVE}}"
+          >{{TAG_NAME}} ({{TAG_COUNT}})</a>
+          <!-- {{/EACH TAGS}} -->
+        </div>
+      </section>
+
+      <!-- SSR SLOT: {FILTERS} -->
+      <section class="aside-section" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="aside-heading">Filters &amp; Sort</h2>
+        <form action="{{FILTER_ACTION_URL}}" method="get">
+          <div class="filter-group">
+            <label for="sort-select" class="filter-label">Sort order</label>
+            <select id="sort-select" name="sort" class="filter-select">
+              <!-- {{#EACH SORT_OPTIONS}} -->
+              <option value="{{SORT_VALUE}}" {{SORT_SELECTED}}>{{SORT_LABEL}}</option>
+              <!-- {{/EACH SORT_OPTIONS}} -->
+            </select>
+          </div>
+
+          <fieldset class="filter-fieldset">
+            <legend>Categories</legend>
+            <!-- {{#EACH CATEGORIES}} -->
+            <label class="checkbox-row">
+              <input type="checkbox" name="category" value="{{CATEGORY_VALUE}}" {{CATEGORY_CHECKED}}>
+              <span>{{CATEGORY_LABEL}}</span>
+            </label>
+            <!-- {{/EACH CATEGORIES}} -->
+          </fieldset>
+
+          <div class="filter-group">
+            <label for="price-range" class="filter-label">
+              Max Price: <strong>{{CURRENCY_SYMBOL}}{{MAX_PRICE}}</strong>
+            </label>
+            <input
+              type="range"
+              id="price-range"
+              name="max_price"
+              min="{{PRICE_MIN}}"
+              max="{{PRICE_MAX}}"
+              step="{{PRICE_STEP}}"
+              value="{{MAX_PRICE}}"
+            >
+          </div>
+
+          <div class="filter-group">
+            <label class="checkbox-row">
+              <input type="checkbox" name="on_sale" value="1" {{SALE_ONLY_CHECKED}}>
+              <span>On Sale Only</span>
+            </label>
+          </div>
+
+          <button type="submit" class="apply-filters-btn">Apply Filters</button>
+        </form>
+      </section>
+
+      <!-- SSR SLOT: {BUSINESS-CONTACT} -->
+      <section class="aside-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" class="aside-heading">Business Contact</h2>
+        <address class="contact-address">
+          <a href="mailto:{{BUSINESS_EMAIL}}" class="contact-link">
+            {{BUSINESS_EMAIL}}
+          </a>
+          <a
+            href="https://wa.me/{{BUSINESS_WHATSAPP_NUMBER}}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+          >
+            WhatsApp: {{BUSINESS_WHATSAPP_DISPLAY}}
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          <p>{{BUSINESS_HOURS}}</p>
+        </address>
+      </section>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- SSR SLOT: {SALES-BANNER} (optional banner activated when sales) -->
+      <!-- {{#IF SALES_BANNER_ACTIVE}} -->
+      <section id="sales-banner" class="sales-banner" aria-label="Seasonal Sale Promotion">
+        <div class="sales-banner-text">
+          <h2>{{SALES_BANNER_TITLE}}</h2>
+          <p>{{SALES_BANNER_DESCRIPTION}}</p>
+        </div>
+        <a href="{{SALES_BANNER_CTA_URL}}" class="banner-cta-link">
+          {{SALES_BANNER_CTA_LABEL}}
+        </a>
+      </section>
+      <!-- {{/IF SALES_BANNER_ACTIVE}} -->
+
+      <!-- SSR SLOT: {PRODUCT-CARD-AREA} -->
+      <section aria-labelledby="catalog-heading">
+        <div class="catalog-header">
+          <h1 id="catalog-heading" class="catalog-heading">{{CATALOG_HEADING}}</h1>
+          <p class="results-status" role="status" aria-live="polite">
+            Showing {{RESULTS_SHOWN}} of {{RESULTS_TOTAL}} products
+          </p>
+        </div>
+
+        <!-- {{#IF PRODUCTS_EMPTY}} -->
+        <div class="empty-state">
+          <h2>No matching products found</h2>
+          <p>Try clearing your search query or adjusting the active filters.</p>
+          <a href="{{RESET_FILTERS_URL}}" class="search-submit-btn">Reset Filters</a>
+        </div>
+        <!-- {{/IF PRODUCTS_EMPTY}} -->
+
+        <div class="product-grid">
+          <!-- {{#EACH PRODUCTS}} -->
+          <!-- SSR SLOT: {CARD} -->
+          <article class="product-card">
+            <div class="card-top">
+              <!-- SSR SLOT: {TAG} -->
+              <!-- {{#IF PRODUCT_TAG}} -->
+              <span class="card-tag" data-variant="{{PRODUCT_TAG_VARIANT}}">
+                {{PRODUCT_TAG}}
+              </span>
+              <!-- {{/IF PRODUCT_TAG}} -->
+
+              <!-- SSR SLOT: {IMAGE} -->
+              <figure class="card-figure">
+                <img
+                  src="{{PRODUCT_IMAGE_URL}}"
+                  alt="{{PRODUCT_IMAGE_ALT}}"
+                  width="400"
+                  height="300"
+                  loading="lazy"
+                >
+              </figure>
+            </div>
+
+            <div class="card-body">
+              <p class="card-category">{{PRODUCT_CATEGORY}}</p>
+              <h2 class="card-title">{{PRODUCT_NAME}}</h2>
+              <!-- SSR SLOT: {PRICE} -->
+              <p class="card-price-row">
+                <!-- {{#IF PRODUCT_ON_SALE}} -->
+                <span class="card-price-current">
+                  <span class="sr-only">Sale price: </span>{{CURRENCY_SYMBOL}}{{PRODUCT_PRICE}}
+                </span>
+                <del class="card-price-original">
+                  <span class="sr-only">Original price: </span>{{CURRENCY_SYMBOL}}{{PRODUCT_ORIGINAL_PRICE}}
+                </del>
+                <!-- {{ELSE}} -->
+                <span class="card-price-current">{{CURRENCY_SYMBOL}}{{PRODUCT_PRICE}}</span>
+                <!-- {{/IF PRODUCT_ON_SALE}} -->
+              </p>
+            </div>
+
+            <!-- SSR SLOT: {BTN-BUY} -->
+            <div class="card-footer">
+              <form action="{{PRODUCT_BUY_URL}}" method="post">
+                <input type="hidden" name="product_id" value="{{PRODUCT_ID}}">
+                <button
+                  type="submit"
+                  class="btn-buy"
+                  aria-label="Add {{PRODUCT_NAME}} to cart"
+                >
+                  Add to Cart
+                </button>
+              </form>
+            </div>
+          </article>
+          <!-- {{/EACH PRODUCTS}} -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; {{CURRENT_YEAR}} {{STORE_NAME}}. All rights reserved.</p>
+    <p>Built with Semantic HTML5 &amp; WCAG 2.1 AA Accessibility Compliance.</p>
+  </footer>
+</body>
+</html>

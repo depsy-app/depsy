@@ -39,5 +39,5 @@
                             (lambda e (format (current-error-port) "~a: ~s~%" f e))))
                         (ls (string-append root "/raw/" slug))))
             (ls (string-append root "/raw")))
-  (system* "inotifywait" "-qq" "-r" "-t" "30" "-e" "close_write,moved_to" (string-append root "/raw"))
+  (system* "inotifywait" "-qq" "-r" "-t" "5" "-e" "close_write,moved_to" (string-append root "/raw"))
   (loop))
