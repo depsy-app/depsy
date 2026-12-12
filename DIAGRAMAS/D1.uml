@@ -1,0 +1,49 @@
+@startuml
+title Arquitectura del Sistema: Catálogos Web + Pedidos por WhatsApp
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Dueño del Negocio" as Owner
+actor "Cliente" as Client
+
+package "Nuestra Plataforma (Servidor)" {
+
+  component "Servidor Web Público\n(Entrega ultrarrápida)" as WebServer
+
+  component "Panel de Administración\n(Gestión de catálogo)" as AdminPanel
+
+  database "Base de Datos\n(Precios, textos, stock)" as DB
+
+  folder "Almacenamiento de Archivos" {
+    folder "Imágenes Originales" as RawDir
+    folder "Sitios Listos para Publicar\n(Páginas e imágenes optimizadas)" as DistDir
+  }
+
+  component "Procesador de Imágenes\n(Automático en segundo plano)" as ImgWorker
+  component "Generador de Páginas Web\n(Automático en segundo plano)" as SiteBuilder
+}
+
+cloud "WhatsApp" as WhatsApp
+
+' Flujo del Dueño
+Owner --> WebServer : Sube fotos y actualiza precios
+WebServer --> AdminPanel : Reenvía gestión del dueño
+AdminPanel --> RawDir : Guarda fotos originales
+AdminPanel --> DB : Guarda información de productos
+
+' Flujo Automático
+RawDir ..> ImgWorker : Detecta fotos nuevas
+ImgWorker --> DistDir : Crea miniaturas y versión HD\noptimizadas para móviles
+
+DistDir ..> SiteBuilder : Detecta imágenes listas
+DB ..> SiteBuilder : Detecta cambios en precios/productos
+DB --> SiteBuilder : Lee catálogo actualizado
+SiteBuilder --> DistDir : Construye y comprime la web\nlista para publicar
+
+' Flujo del Cliente
+Client --> WebServer : Entra al link del negocio
+WebServer <-- DistDir : Entrega la web al instante
+Client --> Client : Arma su pedido en el carrito
+Client --> WhatsApp : Envía el pedido formateado\nal WhatsApp del negocio
+
+@enduml
